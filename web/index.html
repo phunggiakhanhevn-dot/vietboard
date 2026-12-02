@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VietBoard · Vietnam's daily prices on Gno.land</title>
+<meta name="description" content="SJC gold, world gold, bank USD rates, petrol prices and deposit rates in Vietnam, published on-chain on the Gno.land testnet and readable by any realm.">
+<meta property="og:title" content="VietBoard · Vietnam's daily prices on Gno.land">
+<meta property="og:description" content="Gold, dollar, petrol and savings rates in Vietnam, on-chain, with history.">
+<meta property="og:image" content="https://vietboard.surge.sh/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap row">
+    <a class="brand" href="#"><span class="logo">VB</span><span>VietBoard</span></a>
+    <nav>
+      <a href="#glance" data-i18n="nav_glance">Today</a>
+      <a href="#calc" data-i18n="nav_calc">Gold calculator</a>
+      <a href="#boards" data-i18n="nav_boards">All prices</a>
+      <a href="#dev" data-i18n="nav_dev">Developers</a>
+      <a id="callsLink" target="_blank" rel="noopener" data-i18n="nav_calls">Calls game ↗</a>
+    </nav>
+    <button id="lang" class="pill" title="Tiếng Việt / English">VI</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><span class="dot" id="netDot"></span> <span id="netLabel">Gno.land testnet · onyx-1</span></p>
+    <h1 data-i18n="hero_title">Vietnam's everyday prices, on-chain.</h1>
+    <p class="lede" data-i18n="hero_lede">SJC gold, world gold, the dollar at three banks, petrol and savings rates: published to a Gno.land realm every few hours, with history, readable by anyone and by any other realm.</p>
+    <p class="meta" id="lastUpdate">Loading from the chain…</p>
+    <div class="cta">
+      <a class="btn" id="realmLink" target="_blank" rel="noopener" data-i18n="cta_realm">Open the realm on gnoweb ↗</a>
+      <a class="btn ghost" id="repoLink" href="https://github.com/phunggiakhanhevn-dot/vietboard" target="_blank" rel="noopener" data-i18n="cta_repo">Source code ↗</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="glance">
+    <h2 data-i18n="glance_title">Today at a glance</h2>
+    <div class="cards" id="cards"></div>
+    <div class="panel">
+      <div class="panel-head">
+        <h3 data-i18n="chart_title">Gold in Vietnam vs the world (₫ per lượng)</h3>
+        <div class="legend" id="goldLegend"></div>
+      </div>
+      <div id="goldChart" class="chart"></div>
+      <p class="note" data-i18n="chart_note">SJC history before the first on-chain day was back-filled from SJC's published daily prices. World gold is converted at the Vietcombank USD rate, before taxes and fees.</p>
+    </div>
+  </section>
+
+  <section id="calc" class="panel">
+    <h2 data-i18n="calc_title">Gold calculator</h2>
+    <p class="note" data-i18n="calc_note">1 lượng (tael) = 10 chỉ = 37.5 g. Uses the latest on-chain prices.</p>
+    <div class="calc">
+      <label><span data-i18n="calc_amount">Amount</span>
+        <input id="cAmount" type="number" min="0" step="0.1" value="1">
+      </label>
+      <label><span data-i18n="calc_unit">Unit</span>
+        <select id="cUnit"><option value="chi">chỉ</option><option value="luong">lượng</option><option value="gram">gram</option></select>
+      </label>
+      <label><span data-i18n="calc_product">Product</span>
+        <select id="cProduct"></select>
+      </label>
+    </div>
+    <div class="calc-out" id="cOut"></div>
+  </section>
+
+  <section id="boards">
+    <h2 data-i18n="boards_title">All prices</h2>
+    <div class="tabs" id="tabs"></div>
+    <div id="board"></div>
+  </section>
+
+  <section id="detail" class="panel hidden">
+    <div class="panel-head">
+      <h3 id="dTitle"></h3>
+      <button class="pill" id="dClose">✕</button>
+    </div>
+    <div id="dChart" class="chart"></div>
+    <div id="dStats" class="stats"></div>
+  </section>
+
+  <section id="dev" class="panel">
+    <h2 data-i18n="dev_title">Use the data</h2>
+    <p data-i18n="dev_lede">VietBoard is an oracle-style realm. Other realms import it and call plain read functions. Values are fixed-point integers, so there are no float surprises.</p>
+<pre><code id="codeRealm"></code></pre>
+    <p data-i18n="dev_rpc">Or read the whole board with one RPC query, no wallet or key needed:</p>
+<pre><code id="codeCurl"></code></pre>
+    <p><a id="apiLink" target="_blank" rel="noopener" data-i18n="dev_api">Full API reference on gnoweb ↗</a></p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i18n="footer">Built by VN Data Tools for the Gnome Tavern hackathon. Data comes from public sources (SJC, PNJ, Vietcombank, BIDV, Techcombank, Petrolimex, world spot) and may be delayed. Not financial advice.</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
