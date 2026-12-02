@@ -28,7 +28,8 @@ class SeriesTest(unittest.TestCase):
         self.assertEqual(len({s.key for s in S.ALL}), len(S.ALL))
 
     def test_extract_fixture(self):
-        rows = json.load(open(FIX))
+        with open(FIX) as fh:
+            rows = json.load(fh)
         v = S.extract(rows)
         self.assertEqual(len(v), len(S.ALL))
         self.assertEqual(v["gold.sjc.bar.sell"], 134900000)
