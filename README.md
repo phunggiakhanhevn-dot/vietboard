@@ -131,6 +131,12 @@ Deploying under your own address means changing the address in the `gnomod.toml`
 - `gno/r/vbcalls`: calls, duplicate and invalid calls, settlement (win, loss, push), leaderboard order, player page.
 - `feeder`: fixed-point conversion, spec validity, extraction from real actor output, publish planning (change vs heartbeat), qeval parsing.
 
+## Credits
+
+- Gno standard packages from the [gno repository](https://github.com/gnolang/gno) (used under the license published in that repository): `gno.land/p/nt/avl`, `ufmt`, `mux`, `uassert`, `testutils`, `markdown/sanitize`, and `gno.land/p/moul/txlink`.
+- Price data: public websites of SJC, PNJ, Vietcombank, BIDV, Techcombank and Petrolimex, collected by the two Apify actors above; world gold and silver spot via the gold actor.
+- Fonts in the web app: system fonts only. No third-party scripts, trackers or analytics.
+
 ## License
 
 Apache-2.0. Built by **VN Data Tools**. Data is informational, copied from public sources, may be delayed, and is not financial advice. VietBoard is an independent project and is not run or endorsed by Gno.land.
